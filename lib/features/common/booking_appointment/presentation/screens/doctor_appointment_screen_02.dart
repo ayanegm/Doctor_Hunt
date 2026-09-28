@@ -1,10 +1,10 @@
-import 'package:doctor_hunt/core/utils/color.dart';
-import 'package:doctor_hunt/widgets/custom_scaffold.dart';
-import 'package:doctor_hunt/features/booking_appointment/presentation/widgets/appointment_success.dart';
-import 'package:doctor_hunt/features/booking_appointment/presentation/widgets/calender_widget.dart';
-import 'package:doctor_hunt/features/booking_appointment/presentation/widgets/time_slots_widget.dart';
+import 'package:doctor_hunt/core/themes/app_colors.dart';
+import 'package:doctor_hunt/core/widgets/custom_scaffold.dart';
+import 'package:doctor_hunt/features/patient/booking_appointment/presentation/widgets/appointment_success.dart';
+import 'package:doctor_hunt/features/patient/booking_appointment/presentation/widgets/calender_widget.dart';
+import 'package:doctor_hunt/features/patient/booking_appointment/presentation/widgets/time_slots_widget.dart';
 import 'package:doctor_hunt/features/common/onboarding/widgets/get_started_button.dart';
-import 'package:doctor_hunt/widgets/department_title_widget.dart';
+import 'package:doctor_hunt/core/widgets/department_title_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:table_calendar/table_calendar.dart';
@@ -20,8 +20,8 @@ class DoctorAppointmentScreen02 extends StatefulWidget {
 class _DoctorAppointmentScreen02State extends State<DoctorAppointmentScreen02> {
   @override
   Widget build(BuildContext context) {
-    final screenWidth = MediaQuery.of(context).size.width;
-    final screenHeight = MediaQuery.of(context).size.height;
+    final screenWidth = MediaQuery.sizeOf(context).width;
+    final screenHeight = MediaQuery.sizeOf(context).height;
     return CustomScaffold(
       body: SafeArea(
         child: Column(

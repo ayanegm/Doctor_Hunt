@@ -1,4 +1,4 @@
-import 'package:doctor_hunt/core/utils/color.dart';
+import 'package:doctor_hunt/core/themes/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -13,14 +13,14 @@ class LogoutButton extends StatelessWidget {
       child: Container(
         height: 48.h,
         width: double.infinity,
-        color: AppColor.lightRed.withOpacity(0.3),
+        color: AppColors.lightRed.withOpacity(0.3),
         child: Center(
           child: Text(
             'Logout',
             style: TextStyle(
               fontSize: 14.sp,
               fontWeight: FontWeight.w600,
-              color: AppColor.red,
+              color: AppColors.red,
             ),
           ),
         ),

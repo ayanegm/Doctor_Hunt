@@ -2,15 +2,15 @@ import 'dart:convert';
 
 import 'package:doctor_hunt/cache/cache_helper.dart';
 import 'package:doctor_hunt/core/models/user_model.dart';
-import 'package:doctor_hunt/core/utils/color.dart';
+import 'package:doctor_hunt/core/themes/app_colors.dart';
 import 'package:doctor_hunt/dependancy_injection.dart';
 import 'package:doctor_hunt/features/admin/presentation/widgets/admin_details_row.dart';
 import 'package:doctor_hunt/features/admin/presentation/widgets/logout_button.dart';
 import 'package:doctor_hunt/features/admin/presentation/widgets/switch_button.dart';
-import 'package:doctor_hunt/features/auth/presentation/controller/cubit/auth_cubit.dart';
-import 'package:doctor_hunt/features/auth/presentation/controller/cubit/auth_state.dart';
+import 'package:doctor_hunt/features/common/auth/presentation/controller/cubit/auth_cubit.dart';
+import 'package:doctor_hunt/features/common/auth/presentation/controller/cubit/auth_state.dart';
 import 'package:doctor_hunt/generated/assets.dart';
-import 'package:doctor_hunt/widgets/admin_custom_scaffold.dart';
+import 'package:doctor_hunt/core/widgets/admin_custom_scaffold.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -93,7 +93,7 @@ class _AdminSettingPageState extends State<AdminSettingPage> {
                   return Center(
                     child: Padding(
                       padding: EdgeInsets.all(16.0),
-                      child: CircularProgressIndicator(color: AppColor.red),
+                      child: CircularProgressIndicator(color: AppColors.red),
                     ),
                   );
                 }

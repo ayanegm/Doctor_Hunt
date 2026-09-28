@@ -1,3 +1,4 @@
+//CR rename image file to not have spaces & use flutter asset gen here
 // ignore_for_file: prefer_single_quotes
 class Assets {
   Assets._();
@@ -6,16 +7,16 @@ class Assets {
 
   static const String leftBlur = "assets/images/Ellipse 142.png";
 
-  static const String LeftCircle = "assets/images/Ellipse 153.png";
+  static const String leftCircle = "assets/images/Ellipse 153.png";
 
   static const String rightCircle = "assets/images/Ellipse 153 (1).png";
 
-  static const String OneOnBoardingMainImage = "assets/images/Ellipse 154.png";
+  static const String oneOnBoardingMainImage = "assets/images/Ellipse 154.png";
 
-  static const String SecondOnBoardingMainImage =
+  static const String secondOnBoardingMainImage =
       "assets/images/Ellipse 154 (1).png";
 
-  static const String ThirdOnBoardingMainImage =
+  static const String thirdOnBoardingMainImage =
       "assets/images/Ellipse 154 (2).png";
 
   static const String blueCircle = "assets/images/Ellipse 163.png";
@@ -36,7 +37,7 @@ class Assets {
   static const String wideRectangle = "assets/images/Rectangle 539.png";
   static const String homeBackgroundRectangle =
       "assets/images/Rectangle 531.png";
-  static const String HomecircleImage = "assets/images/Ellipse 26.png";
+  static const String homecircleImage = "assets/images/Ellipse 26.png";
   static const String liveDoctorsBackground = "assets/images/Rectangle 512.png";
   static const String liveIcon = "assets/images/Group 649.png";
   static const String map = "assets/images/map.png";

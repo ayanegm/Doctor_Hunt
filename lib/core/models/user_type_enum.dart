@@ -7,6 +7,7 @@ enum UserType {
   static UserType fromString(String value) {
     return UserType.values.firstWhere(
       (role) => role.nameValue.toLowerCase() == value.toLowerCase(),
+      orElse: () => UserType.admin,
     );
   }
 }

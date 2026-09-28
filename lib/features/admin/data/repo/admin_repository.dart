@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:doctor_hunt/core/services/cloudinary_service.dart';
 import 'package:doctor_hunt/features/admin/data/service/admin_service.dart';
-import 'package:doctor_hunt/features/doctors/data/models/doctor_model.dart';
+import 'package:doctor_hunt/features/patient/doctors/data/models/doctor_model.dart';
 
 class AdminRepository {
   final AdminService _adminService;

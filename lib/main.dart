@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:doctor_hunt/cache/cache_helper.dart';
 import 'package:doctor_hunt/core/router/app_router.dart';
 import 'package:doctor_hunt/dependancy_injection.dart';
@@ -30,9 +32,9 @@ class _MyAppState extends State<MyApp> {
 
     FirebaseAuth.instance.authStateChanges().listen((User? user) {
       if (user == null) {
-        print('user is currently signed out');
+        log('user is currently signed out');
       } else {
-        print('user is currently signed in');
+        log('user is currently signed in');    
       }
     });
   }
@@ -43,6 +45,7 @@ class _MyAppState extends State<MyApp> {
       designSize: const Size(375, 812),
       minTextAdapt: true,
       splitScreenMode: true,
+      ensureScreenSize: true,
       builder: (context, child) {
         return MaterialApp.router(
           title: 'Doctor Hunt',

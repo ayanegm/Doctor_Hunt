@@ -1,30 +1,40 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
+import 'package:doctor_hunt/features/common/auth/presentation/screens/login_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:bloc_test/bloc_test.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import 'package:doctor_hunt/main.dart';
+import 'package:doctor_hunt/features/common/auth/presentation/controller/cubit/auth_cubit.dart';
+import 'package:doctor_hunt/features/common/auth/presentation/controller/cubit/auth_state.dart';
+import 'package:doctor_hunt/dependancy_injection.dart'; // تأكد إن مسار getIt عندك هنا
+
+class MockAuthCubit extends MockCubit<AuthState> implements AuthCubit {}
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  testWidgets('LoginPage renders correctly', (WidgetTester tester) async {
+    final mockCubit = MockAuthCubit();
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    if (getIt.isRegistered<AuthCubit>()) {
+      getIt.unregister<AuthCubit>();
+    }
+    getIt.registerFactory<AuthCubit>(() => mockCubit);
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+    whenListen(
+      mockCubit,
+      Stream.fromIterable([AuthInitialState()]),
+      initialState: AuthInitialState(),
+    );
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    await tester.pumpWidget(
+      ScreenUtilInit(
+        designSize: const Size(375, 812),
+        builder: (context, child) => MaterialApp(
+          home: const LoginPage(), 
+        ),
+      ),
+    );
+
+    expect(find.byType(LoginPage), findsOneWidget);
   });
 }

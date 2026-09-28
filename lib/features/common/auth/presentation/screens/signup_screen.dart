@@ -2,21 +2,21 @@ import 'dart:io';
 
 import 'package:doctor_hunt/core/models/user_type_enum.dart';
 import 'package:doctor_hunt/core/utils/app_strings.dart';
-import 'package:doctor_hunt/core/utils/color.dart';
+import 'package:doctor_hunt/core/themes/app_colors.dart';
 import 'package:doctor_hunt/core/utils/text_styles.dart';
 import 'package:doctor_hunt/dependancy_injection.dart';
-import 'package:doctor_hunt/features/auth/presentation/controller/auth_controllers.dart';
-import 'package:doctor_hunt/features/auth/presentation/controller/cubit/auth_cubit.dart';
-import 'package:doctor_hunt/features/auth/presentation/controller/cubit/auth_state.dart';
-import 'package:doctor_hunt/features/auth/presentation/screens/login_screen.dart';
-import 'package:doctor_hunt/features/auth/presentation/widgets/registeration_widges_type.dart';
+import 'package:doctor_hunt/features/common/auth/presentation/controller/auth_controllers.dart';
+import 'package:doctor_hunt/features/common/auth/presentation/controller/cubit/auth_cubit.dart';
+import 'package:doctor_hunt/features/common/auth/presentation/controller/cubit/auth_state.dart';
+import 'package:doctor_hunt/features/common/auth/presentation/screens/login_screen.dart';
+import 'package:doctor_hunt/features/common/auth/presentation/widgets/registeration_widges_type.dart';
 import 'package:doctor_hunt/generated/assets.dart';
-import 'package:doctor_hunt/helper_fucntions/image_helper.dart';
-import 'package:doctor_hunt/widgets/custom_scaffold.dart';
-import 'package:doctor_hunt/widgets/custom_text_field.dart';
+import 'package:doctor_hunt/helper_functions/image_helper.dart';
+import 'package:doctor_hunt/core/widgets/custom_scaffold.dart';
+import 'package:doctor_hunt/core/widgets/custom_text_field.dart';
 import 'package:doctor_hunt/features/common/onboarding/widgets/description_text_widget.dart';
 import 'package:doctor_hunt/features/common/onboarding/widgets/get_started_button.dart';
-import 'package:doctor_hunt/widgets/custom_user_avatar.dart';
+import 'package:doctor_hunt/core/widgets/custom_user_avatar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -134,7 +134,7 @@ class _SignupScreenState extends State<SignupScreen> {
                         Text(
                           'I agree with the Terms of Service & Privacy Policy',
                           style: TextStyle(
-                            color: AppColor.blue,
+                            color: AppColors.blue,
                             fontSize: 13.sp,
                             fontWeight: FontWeight.w400,
                           ),
@@ -148,15 +148,15 @@ class _SignupScreenState extends State<SignupScreen> {
                           : GetStartedButton(
                               title: 'sign up',
                               onTap: () {
-                                BlocProvider.of<AuthCubit>(
-                                  context,
-                                ).signUpWithEmailAndPassword(
-                                  email: controller.email.text.trim(),
-                                  password: controller.password.text.trim(),
-                                  name: controller.name.text.trim(),
-                                  userType: widget.userType!,
-                                  imageFile: _selectedImage,
-                                );
+                                context
+                                    .read<AuthCubit>()
+                                    .signUpWithEmailAndPassword(
+                                      email: controller.email.text.trim(),
+                                      password: controller.password.text.trim(),
+                                      name: controller.name.text.trim(),
+                                      userType: widget.userType!,
+                                      imageFile: _selectedImage,
+                                    );
                               },
                             ),
                     ),
@@ -167,7 +167,7 @@ class _SignupScreenState extends State<SignupScreen> {
                         Text(
                           'Have an account?',
                           style: TextStyle(
-                            color: AppColor.green,
+                            color: AppColors.green,
                             fontSize: 14.sp,
                             fontWeight: FontWeight.w400,
                           ),
@@ -175,6 +175,7 @@ class _SignupScreenState extends State<SignupScreen> {
                         SizedBox(width: 5.w),
                         GestureDetector(
                           onTap: () {
+                            //CR use go router
                             Navigator.push(
                               context,
                               MaterialPageRoute(
@@ -187,7 +188,7 @@ class _SignupScreenState extends State<SignupScreen> {
                           child: Text(
                             'Log in',
                             style: TextStyle(
-                              color: AppColor.green,
+                              color: AppColors.green,
                               fontSize: 14.sp,
                               fontWeight: FontWeight.w400,
                             ),

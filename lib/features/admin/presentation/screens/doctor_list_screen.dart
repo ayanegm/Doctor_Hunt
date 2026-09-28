@@ -1,4 +1,4 @@
-import 'package:doctor_hunt/core/utils/color.dart';
+import 'package:doctor_hunt/core/themes/app_colors.dart';
 import 'package:doctor_hunt/features/admin/data/repo/admin_repository.dart';
 import 'package:doctor_hunt/features/admin/data/service/admin_service.dart';
 import 'package:doctor_hunt/features/admin/presentation/controllers/cubit/admin_cubit.dart';
@@ -6,27 +6,28 @@ import 'package:doctor_hunt/features/admin/presentation/widgets/doctor_container
 import 'package:doctor_hunt/features/admin/presentation/widgets/floating_action_button.dart';
 import 'package:doctor_hunt/features/admin/presentation/widgets/horizotanl_filter_row.dart';
 import 'package:doctor_hunt/features/admin/presentation/widgets/statistics_container.dart';
-import 'package:doctor_hunt/features/doctors/presentation/cubit/doctors_cubit.dart';
-import 'package:doctor_hunt/features/doctors/presentation/cubit/doctors_state.dart';
-import 'package:doctor_hunt/widgets/admin_custom_scaffold.dart';
-import 'package:doctor_hunt/widgets/search_bar_widget.dart';
-import 'package:doctor_hunt/widgets/custom_scaffold.dart';
+import 'package:doctor_hunt/features/patient/doctors/presentation/cubit/doctors_cubit.dart';
+import 'package:doctor_hunt/features/patient/doctors/presentation/cubit/doctors_state.dart';
+import 'package:doctor_hunt/core/widgets/admin_custom_scaffold.dart';
+import 'package:doctor_hunt/core/widgets/search_bar_widget.dart';
+import 'package:doctor_hunt/core/widgets/custom_scaffold.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
-class DoctorListPage extends StatelessWidget {
-  DoctorListPage({super.key});
+class DoctorListScreen extends StatelessWidget {
+  DoctorListScreen({super.key});
   final TextEditingController searchText = TextEditingController();
   @override
   Widget build(BuildContext context) {
     final TextEditingController searchText = TextEditingController();
-    final screenHeight = MediaQuery.of(context).size.height;
-    final screenWidth = MediaQuery.of(context).size.width;
+    final screenHeight = MediaQuery.sizeOf(context).height;
+    final screenWidth = MediaQuery.sizeOf(context).width;
 
     return BlocProvider(
       create: (context) =>
+      //CR Getit
           DoctorsCubit(AdminRepository(adminService: AdminService()))
             ..getAllDoctors(),
       child: AdminCustomScaffold(

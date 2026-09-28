@@ -1,5 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:doctor_hunt/features/doctors/data/models/doctor_model.dart';
+import 'package:doctor_hunt/features/patient/doctors/data/models/doctor_model.dart';
 
 class AdminService {
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;

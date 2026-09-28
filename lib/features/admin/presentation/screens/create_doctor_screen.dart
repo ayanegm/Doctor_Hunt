@@ -1,16 +1,16 @@
 import 'dart:io';
 
 import 'package:dashed_border/dashed_border.dart';
-import 'package:doctor_hunt/core/utils/color.dart';
+import 'package:doctor_hunt/core/themes/app_colors.dart';
 import 'package:doctor_hunt/core/utils/text_styles.dart';
 import 'package:doctor_hunt/features/admin/data/repo/admin_repository.dart';
 import 'package:doctor_hunt/features/admin/data/service/admin_service.dart';
 import 'package:doctor_hunt/features/admin/presentation/controllers/cubit/admin_cubit.dart';
 import 'package:doctor_hunt/features/admin/presentation/widgets/doctor_input_field_container.dart';
 import 'package:doctor_hunt/features/common/onboarding/widgets/get_started_button.dart';
-import 'package:doctor_hunt/widgets/admin_custom_scaffold.dart';
-import 'package:doctor_hunt/widgets/custom_text_field.dart';
-import 'package:doctor_hunt/widgets/department_title_widget.dart';
+import 'package:doctor_hunt/core/widgets/admin_custom_scaffold.dart';
+import 'package:doctor_hunt/core/widgets/custom_text_field.dart';
+import 'package:doctor_hunt/core/widgets/department_title_widget.dart';
 import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -107,7 +107,7 @@ class _CreateDoctorScreenState extends State<CreateDoctorScreen> {
                             : Center(
                                 child: Icon(
                                   Icons.camera_alt_outlined,
-                                  color: AppColor.grey,
+                                  color: AppColors.grey,
                                   size: 24,
                                 ),
                               ),
@@ -120,7 +120,7 @@ class _CreateDoctorScreenState extends State<CreateDoctorScreen> {
                   child: Text(
                     'edit photo',
                     style: TextStyle(
-                      color: AppColor.green,
+                      color: AppColors.green,
                       fontSize: 12.sp,
                       fontWeight: FontWeight.w500,
                     ),
@@ -153,7 +153,7 @@ class _CreateDoctorScreenState extends State<CreateDoctorScreen> {
                     ),
                     icon: Icon(
                       Icons.keyboard_arrow_down,
-                      color: AppColor.blue,
+                      color: AppColors.blue,
                       size: 26.r,
                     ),
                     style: TextStyles.textFieldValue,
@@ -176,7 +176,9 @@ class _CreateDoctorScreenState extends State<CreateDoctorScreen> {
                 SizedBox(height: 44.h),
                 state is AdminLoadingState
                     ? const Center(
-                        child: CircularProgressIndicator(color: AppColor.green),
+                        child: CircularProgressIndicator(
+                          color: AppColors.green,
+                        ),
                       )
                     : GetStartedButton(
                         onTap: () {

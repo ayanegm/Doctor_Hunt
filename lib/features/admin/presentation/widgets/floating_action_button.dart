@@ -1,4 +1,4 @@
-import 'package:doctor_hunt/core/utils/color.dart';
+import 'package:doctor_hunt/core/themes/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -13,7 +13,7 @@ class FloatingButton extends StatelessWidget {
       width: 118.w,
       child: FloatingActionButton.extended(
         onPressed: onTap,
-        backgroundColor: AppColor.green,
+        backgroundColor: AppColors.green,
         icon: const Icon(Icons.add, color: Colors.white, size: 16),
         label: Text(
           'Add Doctor',

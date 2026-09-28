@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:bloc/bloc.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:doctor_hunt/features/admin/data/repo/admin_repository.dart';
-import 'package:doctor_hunt/features/doctors/data/models/doctor_model.dart';
+import 'package:doctor_hunt/features/patient/doctors/data/models/doctor_model.dart';
 import 'package:meta/meta.dart';
 
 part 'admin_state.dart';

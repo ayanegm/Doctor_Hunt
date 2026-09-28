@@ -1,4 +1,4 @@
-import 'package:doctor_hunt/core/utils/color.dart';
+import 'package:doctor_hunt/core/themes/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -24,9 +24,9 @@ class AdminBottomNavBar extends StatelessWidget {
           ),
         ],
         currentIndex: navigationShell.currentIndex,
-        selectedItemColor: AppColor.green,
+        selectedItemColor: AppColors.green,
 
-        unselectedItemColor: AppColor.grey,
+        unselectedItemColor: AppColors.grey,
         type: BottomNavigationBarType.fixed, // Recommended if you have 4+ items
         onTap: _onTap,
       ),

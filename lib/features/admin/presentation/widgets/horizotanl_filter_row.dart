@@ -1,4 +1,4 @@
-import 'package:doctor_hunt/core/utils/color.dart';
+import 'package:doctor_hunt/core/themes/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -34,7 +34,7 @@ class _HorizontalFilterChipsState extends State<HorizontalFilterChips> {
               '${_filters[index]['title']} (${_filters[index]['count']})',
             ),
             selected: isSelected,
-            selectedColor: AppColor.green,
+            selectedColor: AppColors.green,
             backgroundColor: Colors.white,
             labelStyle: TextStyle(
               color: isSelected ? Colors.white : Colors.grey[600],
@@ -48,7 +48,7 @@ class _HorizontalFilterChipsState extends State<HorizontalFilterChips> {
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(20),
               side: BorderSide(
-                color: isSelected ? AppColor.green : Colors.white,
+                color: isSelected ? AppColors.green : Colors.white,
                 width: 1,
               ),
             ),

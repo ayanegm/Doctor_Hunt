@@ -1,17 +1,16 @@
 import 'package:doctor_hunt/core/models/user_type_enum.dart';
+import 'package:doctor_hunt/features/common/auth/domain/entities/user_entity.dart';
 
-class UserModel {
+class UserModel extends UserEntity {
   final String name;
-  final String email;
-  final UserType userType;
-  final String uid;
   final String? imageUrl;
-  UserModel({
+
+  const UserModel({
     this.imageUrl,
-    required this.uid,
-    required this.userType,
+    required super.uid,
+    required super.userType,
     required this.name,
-    required this.email,
+    required super.email,
   });
 
   factory UserModel.fromJson(Map<String, dynamic> json) {

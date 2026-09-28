@@ -1,4 +1,4 @@
-import 'package:doctor_hunt/core/utils/color.dart';
+import 'package:doctor_hunt/core/themes/app_colors.dart';
 import 'package:flutter/material.dart';
 
 class GetStartedButton extends StatelessWidget {
@@ -15,15 +15,15 @@ class GetStartedButton extends StatelessWidget {
   final double? fontSize;
   @override
   Widget build(BuildContext context) {
-    final screenWidth = MediaQuery.of(context).size.width;
-    final screenHeight = MediaQuery.of(context).size.height;
+    final screenWidth = MediaQuery.sizeOf(context).width;
+    final screenHeight = MediaQuery.sizeOf(context).height;
     return GestureDetector(
       onTap: onTap,
       child: Container(
         width: screenWidth * 0.8,
         height: screenHeight * 0.065,
         decoration: BoxDecoration(
-          color: AppColor.green,
+          color: AppColors.green,
           borderRadius: BorderRadius.circular(10),
         ),
         child: Center(

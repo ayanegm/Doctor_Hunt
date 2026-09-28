@@ -1,8 +1,8 @@
-import 'package:doctor_hunt/widgets/custom_scaffold.dart';
-import 'package:doctor_hunt/features/doctor_details/presentation/widgets/doctor_card.dart';
+import 'package:doctor_hunt/core/widgets/custom_scaffold.dart';
+import 'package:doctor_hunt/features/patient/doctor_details/presentation/widgets/doctor_card.dart';
 import 'package:doctor_hunt/features/common/onboarding/widgets/get_started_button.dart';
-import 'package:doctor_hunt/widgets/custom_text_field.dart';
-import 'package:doctor_hunt/widgets/department_title_widget.dart';
+import 'package:doctor_hunt/core/widgets/custom_text_field.dart';
+import 'package:doctor_hunt/core/widgets/department_title_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -34,8 +34,8 @@ class _DoctorAppointmentScreen01State extends State<DoctorAppointmentScreen01> {
 
   @override
   Widget build(BuildContext context) {
-    final screenWidth = MediaQuery.of(context).size.width;
-    final screenHeight = MediaQuery.of(context).size.height;
+    final screenWidth = MediaQuery.sizeOf(context).width;
+    final screenHeight = MediaQuery.sizeOf(context).height;
 
     return CustomScaffold(
       body: SafeArea(

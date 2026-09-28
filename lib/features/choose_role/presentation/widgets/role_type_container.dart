@@ -1,4 +1,4 @@
-import 'package:doctor_hunt/core/utils/color.dart';
+import 'package:doctor_hunt/core/themes/app_colors.dart';
 import 'package:doctor_hunt/generated/assets.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -29,7 +29,7 @@ class RoleTypeContainer extends StatelessWidget {
           borderRadius: BorderRadius.circular(20.r),
           color: isSelected ? const Color(0xFFFAFCFB) : const Color(0xFFE6ECEA),
           border: Border.all(
-            color: isSelected ? AppColor.darkGreen : Colors.transparent,
+            color: isSelected ? AppColors.darkGreen : Colors.transparent,
             width: 1.5,
           ),
           boxShadow: [
@@ -63,7 +63,10 @@ class RoleTypeContainer extends StatelessWidget {
                       SizedBox(height: 4.h),
                       Text(
                         description,
-                        style: TextStyle(fontSize: 14.sp, color: AppColor.blue),
+                        style: TextStyle(
+                          fontSize: 14.sp,
+                          color: AppColors.blue,
+                        ),
                       ),
                     ],
                   ),

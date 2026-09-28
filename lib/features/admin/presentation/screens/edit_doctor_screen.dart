@@ -1,6 +1,6 @@
 import 'dart:io';
 import 'package:doctor_hunt/core/services/cloudinary_service.dart';
-import 'package:doctor_hunt/core/utils/color.dart';
+import 'package:doctor_hunt/core/themes/app_colors.dart';
 import 'package:doctor_hunt/core/utils/text_styles.dart';
 import 'package:doctor_hunt/features/admin/data/repo/admin_repository.dart';
 import 'package:doctor_hunt/features/admin/data/service/admin_service.dart';
@@ -8,8 +8,8 @@ import 'package:doctor_hunt/features/admin/presentation/controllers/cubit/admin_
 import 'package:doctor_hunt/features/admin/presentation/widgets/clicked_text_widget.dart';
 import 'package:doctor_hunt/features/admin/presentation/widgets/doctor_input_field_container.dart';
 import 'package:doctor_hunt/features/common/onboarding/widgets/get_started_button.dart';
-import 'package:doctor_hunt/features/doctors/data/models/doctor_model.dart';
-import 'package:doctor_hunt/widgets/admin_custom_scaffold.dart';
+import 'package:doctor_hunt/features/patient/doctors/data/models/doctor_model.dart';
+import 'package:doctor_hunt/core/widgets/admin_custom_scaffold.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -141,7 +141,7 @@ class _EditDoctorScreenState extends State<EditDoctorScreen> {
                     children: [
                       Icon(
                         Icons.camera_alt_outlined,
-                        color: AppColor.green,
+                        color: AppColors.green,
                         size: 14.r,
                       ),
                       SizedBox(width: 6.w),
@@ -149,7 +149,7 @@ class _EditDoctorScreenState extends State<EditDoctorScreen> {
                         'Tap photo to change',
                         style: TextStyle(
                           fontSize: 12.sp,
-                          color: AppColor.green,
+                          color: AppColors.green,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
@@ -160,7 +160,7 @@ class _EditDoctorScreenState extends State<EditDoctorScreen> {
                   DoctorInputFieldContainer(
                     leadingIcon: Icon(
                       Icons.person_outline,
-                      color: AppColor.blue,
+                      color: AppColors.blue,
                       size: 20.r,
                     ),
                     child: TextField(
@@ -189,7 +189,7 @@ class _EditDoctorScreenState extends State<EditDoctorScreen> {
                       ),
                       icon: Icon(
                         Icons.keyboard_arrow_down,
-                        color: AppColor.blue,
+                        color: AppColors.blue,
                         size: 26.r,
                       ),
                       style: TextStyles.textFieldValue,
@@ -216,7 +216,7 @@ class _EditDoctorScreenState extends State<EditDoctorScreen> {
                   ),
                   SizedBox(height: 16.h),
                   DoctorInputFieldContainer(
-                    leadingIcon: Icon(Icons.show_chart, color: AppColor.green),
+                    leadingIcon: Icon(Icons.show_chart, color: AppColors.green),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
@@ -231,7 +231,7 @@ class _EditDoctorScreenState extends State<EditDoctorScreen> {
                             Text(
                               'Active & Available',
                               style: TextStyle(
-                                color: AppColor.blue,
+                                color: AppColors.blue,
                                 fontSize: 12.sp,
                               ),
                             ),
@@ -242,7 +242,7 @@ class _EditDoctorScreenState extends State<EditDoctorScreen> {
                           scale: 0.5,
                           child: Switch(
                             value: true,
-                            activeThumbColor: AppColor.green,
+                            activeThumbColor: AppColors.green,
                             onChanged: (val) {},
                           ),
                         ),
@@ -292,7 +292,7 @@ class _EditDoctorScreenState extends State<EditDoctorScreen> {
                         );
                       },
                       text: 'Delete Doctor',
-                      textColor: AppColor.red,
+                      textColor: AppColors.red,
                     ),
                   ),
                 ],

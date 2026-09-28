@@ -1,9 +1,9 @@
-import 'package:doctor_hunt/core/utils/color.dart';
+import 'package:doctor_hunt/core/themes/app_colors.dart';
 import 'package:doctor_hunt/core/utils/text_styles.dart';
 import 'package:doctor_hunt/features/admin/presentation/widgets/clicked_text_widget.dart';
 import 'package:doctor_hunt/features/admin/presentation/widgets/doctor_input_field_container.dart';
 import 'package:doctor_hunt/features/common/onboarding/widgets/get_started_button.dart';
-import 'package:doctor_hunt/widgets/admin_custom_scaffold.dart';
+import 'package:doctor_hunt/core/widgets/admin_custom_scaffold.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -20,14 +20,14 @@ class EditAdminProfileScreen extends StatelessWidget {
             child: ClickedTextWidget(
               text: 'Tap photo to change',
               onTap: () {},
-              textColor: AppColor.green,
+              textColor: AppColors.green,
             ),
           ),
           Text('DOCTOR NAME', style: TextStyles.label),
           DoctorInputFieldContainer(
             leadingIcon: Icon(
               Icons.person_outline,
-              color: AppColor.blue,
+              color: AppColors.blue,
               size: 20.r,
             ),
             child: TextField(
@@ -43,7 +43,7 @@ class EditAdminProfileScreen extends StatelessWidget {
           DoctorInputFieldContainer(
             leadingIcon: Icon(
               Icons.email_outlined,
-              color: AppColor.blue,
+              color: AppColors.blue,
               size: 20.r,
             ),
             child: TextField(

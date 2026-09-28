@@ -5,7 +5,7 @@ class SkipButton extends StatelessWidget {
   final double fontSize;
   @override
   Widget build(BuildContext context) {
-    final screenWidth = MediaQuery.of(context).size.width;
+    final screenWidth = MediaQuery.sizeOf(context).width;
     return GestureDetector(
       onTap: () {
         Navigator.pop(context);

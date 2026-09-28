@@ -1,4 +1,4 @@
-import 'package:doctor_hunt/core/utils/color.dart';
+import 'package:doctor_hunt/core/themes/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -45,7 +45,7 @@ class AdminDetailsRow extends StatelessWidget {
               child: Icon(
                 _getSettingsIcon(title),
                 size: 18.r,
-                color: AppColor.blue,
+                color: AppColors.blue,
               ),
             )
           else if (!hasAdminPhoto)
@@ -108,7 +108,7 @@ class AdminDetailsRow extends StatelessWidget {
                   style: TextStyle(
                     fontWeight: FontWeight.w600,
                     fontSize: 12.sp,
-                    color: AppColor.blue,
+                    color: AppColors.blue,
                   ),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,

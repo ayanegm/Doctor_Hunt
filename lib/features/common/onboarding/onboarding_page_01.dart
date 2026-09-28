@@ -1,6 +1,6 @@
 import 'package:doctor_hunt/core/utils/app_strings.dart';
 import 'package:doctor_hunt/core/utils/text_styles.dart';
-import 'package:doctor_hunt/widgets/custom_scaffold.dart';
+import 'package:doctor_hunt/core/widgets/custom_scaffold.dart';
 import 'package:doctor_hunt/features/common/onboarding/onboarding_page_02.dart';
 import 'package:doctor_hunt/features/common/onboarding/widgets/description_text_widget.dart';
 import 'package:doctor_hunt/features/common/onboarding/widgets/get_started_button.dart';
@@ -12,8 +12,8 @@ class OnboardingPage01 extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final screenWidth = MediaQuery.of(context).size.width;
-    final screenHeight = MediaQuery.of(context).size.height;
+    final screenWidth = MediaQuery.sizeOf(context).width;
+    final screenHeight = MediaQuery.sizeOf(context).height;
     return CustomScaffold(
       body: Column(
         children: [

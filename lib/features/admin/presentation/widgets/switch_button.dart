@@ -1,4 +1,4 @@
-import 'package:doctor_hunt/core/utils/color.dart';
+import 'package:doctor_hunt/core/themes/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -14,7 +14,7 @@ class SwitchButton extends StatelessWidget {
         fit: BoxFit.fill,
         child: Switch(
           value: true,
-          activeThumbColor: AppColor.green,
+          activeThumbColor: AppColors.green,
           onChanged: (val) {},
         ),
       ),
