@@ -93,11 +93,3 @@ flutter test test/features/doctor/presentation/doctor_screen_test.dart
    ```bash
    flutter run
    ```
-
----
-
-## 👤 Author
-
-**Aya Shawky**
-* **GitHub:** [@ayanegm](https://github.com/ayanegm)
-* **Email:** ayanegm016@gmail.com
