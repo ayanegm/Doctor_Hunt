@@ -37,7 +37,7 @@ lib/
 
 ---
 
-## 🧪 Testing & Quality Assurance
+## Testing & Quality Assurance
 
 Quality assurance is a core part of the project design. The test suite covers:
 
@@ -63,7 +63,7 @@ flutter test test/features/doctor/presentation/doctor_screen_test.dart
 
 ---
 
-## 🛠️ Getting Started
+## Getting Started
 
 ### Prerequisites
 
