@@ -101,9 +101,3 @@ flutter test test/features/doctor/presentation/doctor_screen_test.dart
 **Aya Shawky**
 * **GitHub:** [@ayanegm](https://github.com/ayanegm)
 * **Email:** ayanegm016@gmail.com
-
----
-
-## 📄 License
-
-This project is open-source and available under the [MIT License](LICENSE).
