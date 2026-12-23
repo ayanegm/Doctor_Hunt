@@ -51,6 +51,7 @@ class _MyAppState extends State<MyApp> {
           title: 'Doctor Hunt',
           debugShowCheckedModeBanner: false,
           routerConfig: AppRouter.router,
+          
         );
       },
     );

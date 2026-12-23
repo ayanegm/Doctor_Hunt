@@ -53,7 +53,7 @@ class _LoginPageState extends State<LoginPage> {
               final userMdoel = state.userModel;
               WidgetsBinding.instance.addPostFrameCallback((_) {
                 if (userMdoel.userType == UserType.admin) {
-                  context.go(AppRoutes.doctorListPage);
+                  context.go(AppRoutes.doctorListScreen);
                   return;
                 }
                 context.go(AppRoutes.homePage);
@@ -78,13 +78,11 @@ class _LoginPageState extends State<LoginPage> {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         SizedBox(height: 80.h),
-
                         Text(
                           AppStrings.welcomeBack,
                           style: TextStyles.onBoardingTitle,
                         ),
                         SizedBox(height: 15.h),
-
                         Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 26),
                           child: DescriptionTextWidget(
@@ -113,7 +111,6 @@ class _LoginPageState extends State<LoginPage> {
                           ],
                         ),
                         SizedBox(height: 37.h),
-
                         CustomTextField(
                           controller: emailController,
                           isPassword: false,
@@ -126,7 +123,6 @@ class _LoginPageState extends State<LoginPage> {
                           hintText: AppStrings.password,
                         ),
                         SizedBox(height: 32),
-
                         GetStartedButton(
                           title: isLoading
                               ? '${AppStrings.loading}...'
@@ -151,7 +147,6 @@ class _LoginPageState extends State<LoginPage> {
                           textColor: AppColors.green,
                         ),
                         SizedBox(height: 40.h),
-
                         Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
@@ -183,7 +178,6 @@ class _LoginPageState extends State<LoginPage> {
                     ),
                   ),
                 ),
-
                 if (isLoading)
                   Container(
                     color: Colors.black.withOpacity(0.3),
@@ -233,7 +227,6 @@ class _LoginPageState extends State<LoginPage> {
                   ),
                 ),
                 SizedBox(height: 20.h),
-
                 Text(
                   'Forgot Password?',
                   style: TextStyle(
@@ -243,20 +236,17 @@ class _LoginPageState extends State<LoginPage> {
                   ),
                 ),
                 SizedBox(height: 8.h),
-
                 Text(
                   'Enter your email address below and we will send you a link to reset your password.',
                   style: TextStyle(fontSize: 14.sp, color: Colors.grey[600]),
                 ),
                 SizedBox(height: 24.h),
-
                 CustomTextField(
                   controller: emailController,
                   isPassword: false,
                   hintText: 'Enter your email',
                 ),
                 SizedBox(height: 24.h),
-
                 SizedBox(
                   width: double.infinity,
                   height: 50.h,

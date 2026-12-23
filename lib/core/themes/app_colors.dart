@@ -10,4 +10,5 @@ class AppColors {
   static const adminScaffoldBackground = Color(0xFFF3FBF4);
   static const red = Color(0xFFBA1A1A);
   static const lightRed = Color(0xFFFFDAD6);
+  static const lighGreen = Color(0xFFE8F8F3);
 }

@@ -38,20 +38,38 @@ class AuthFirebaseServices {
     );
   }
 
+  // Future<Map<String, dynamic>?> getUserModel({required String uid}) async {
+  //   String roleString = CacheData.getData(key: 'userData') ?? '';
+  //   UserType userRole = UserType.fromString(roleString);
+  //   DocumentSnapshot? doc;
+  //   if (userRole == UserType.patient) {
+  //     doc = await _firestore.collection('patients').doc(uid).get();
+  //   } else {
+  //     doc = await _firestore.collection('admins').doc(uid).get();
+  //   }
+  //   if (doc.exists && doc.data() != null) {
+  //     return doc.data() as Map<String, dynamic>;
+  //   } else {
+  //     return null;
+  //   }
+  // }
   Future<Map<String, dynamic>?> getUserModel({required String uid}) async {
-    String roleString = CacheData.getData(key: 'userData') ?? '';
-    UserType userRole = UserType.fromString(roleString);
-    DocumentSnapshot? doc;
-    if (userRole == UserType.patient) {
-      doc = await _firestore.collection('patients').doc(uid).get();
-    } else {
-      doc = await _firestore.collection('admins').doc(uid).get();
-    }
+    DocumentSnapshot doc = await _firestore
+        .collection('patients')
+        .doc(uid)
+        .get();
+
     if (doc.exists && doc.data() != null) {
       return doc.data() as Map<String, dynamic>;
-    } else {
-      return null;
     }
+
+    doc = await _firestore.collection('admins').doc(uid).get();
+
+    if (doc.exists && doc.data() != null) {
+      return doc.data() as Map<String, dynamic>;
+    }
+
+    return null;
   }
 
   Future<void> logout() async {

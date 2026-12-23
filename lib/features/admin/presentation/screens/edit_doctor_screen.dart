@@ -6,10 +6,11 @@ import 'package:doctor_hunt/features/admin/data/repo/admin_repository.dart';
 import 'package:doctor_hunt/features/admin/data/service/admin_service.dart';
 import 'package:doctor_hunt/features/admin/presentation/controllers/cubit/admin_cubit.dart';
 import 'package:doctor_hunt/features/admin/presentation/widgets/clicked_text_widget.dart';
+import 'package:doctor_hunt/core/widgets/custom_doctor_details_appbar.dart';
 import 'package:doctor_hunt/features/admin/presentation/widgets/doctor_input_field_container.dart';
 import 'package:doctor_hunt/features/common/onboarding/widgets/get_started_button.dart';
 import 'package:doctor_hunt/features/patient/doctors/data/models/doctor_model.dart';
-import 'package:doctor_hunt/core/widgets/admin_custom_scaffold.dart';
+import 'package:doctor_hunt/features/admin/presentation/widgets/admin_custom_scaffold.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -69,6 +70,7 @@ class _EditDoctorScreenState extends State<EditDoctorScreen> {
       create: (context) =>
           AdminCubit(AdminRepository(adminService: AdminService())),
       child: AdminCustomScaffold(
+        appBar: CustomDoctorDetailsAppbar(title: 'Edit Doctor'),
         body: BlocConsumer<AdminCubit, AdminState>(
           listener: (context, state) {
             if (state is AdminSuccessState) {

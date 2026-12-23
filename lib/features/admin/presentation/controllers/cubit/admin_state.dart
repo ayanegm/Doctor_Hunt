@@ -6,7 +6,11 @@ final class AdminInitialState extends AdminState {}
 
 final class AdminLoadingState extends AdminState {}
 
-final class AdminSuccessState extends AdminState {}
+final class AdminSuccessState extends AdminState {
+  final String? doctorId;
+
+  AdminSuccessState({this.doctorId});
+}
 
 final class AdminFailureState extends AdminState {
   final String errorMessage;

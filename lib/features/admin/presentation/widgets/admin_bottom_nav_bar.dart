@@ -19,6 +19,10 @@ class AdminBottomNavBar extends StatelessWidget {
             label: 'Doctors',
           ),
           BottomNavigationBarItem(
+            icon: Icon(Icons.calendar_view_week_outlined),
+            label: 'Appointments',
+          ),
+          BottomNavigationBarItem(
             icon: Icon(Icons.settings),
             label: 'Settings',
           ),

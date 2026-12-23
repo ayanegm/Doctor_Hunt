@@ -1,6 +1,5 @@
 import 'package:doctor_hunt/features/patient/doctor_details/presentation/widgets/doctor_card.dart';
 import 'package:doctor_hunt/core/widgets/custom_scaffold.dart';
-import 'package:doctor_hunt/features/patient/find_doctors/presentation/widgets/find_doctor_card.dart';
 import 'package:flutter/material.dart';
 import 'package:doctor_hunt/generated/assets.dart';
 

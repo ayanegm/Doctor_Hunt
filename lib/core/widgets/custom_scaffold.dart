@@ -4,8 +4,11 @@ import 'package:flutter/material.dart';
 class CustomScaffold extends StatelessWidget {
   final Widget body;
   final Widget? bottomNavigationBar;
+  final PreferredSizeWidget? appBar;
+
   const CustomScaffold({
     super.key,
+    this.appBar,
     required this.body,
     this.bottomNavigationBar,
   });
@@ -15,6 +18,8 @@ class CustomScaffold extends StatelessWidget {
     final screenWidth = MediaQuery.sizeOf(context).width;
     final screenHeight = MediaQuery.sizeOf(context).height;
     return Scaffold(
+      extendBodyBehindAppBar: true,
+      appBar: appBar,
       backgroundColor: Colors.white,
       body: Stack(
         children: [

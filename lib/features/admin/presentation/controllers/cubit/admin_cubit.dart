@@ -11,24 +11,32 @@ part 'admin_state.dart';
 class AdminCubit extends Cubit<AdminState> {
   final AdminRepository _adminRepository;
   AdminCubit(this._adminRepository) : super(AdminInitialState());
-  Future<void> createNewDoctor({
-    required String name,
-    required String speciality,
-    required File? imageFile,
-  }) async {
-    emit(AdminLoadingState());
-    try {
-      await _adminRepository.createDoctor(
-        imageFile: imageFile,
-        name: name,
-        speciality: speciality,
-      );
-      emit(AdminSuccessState());
-      getAllDoctors();
-    } catch (e) {
-      emit(AdminFailureState(errorMessage: e.toString()));
-    }
+Future<void> createNewDoctor({
+  required String name,
+  required String speciality,
+  required File? imageFile,
+  required List<String>? availableDays,
+   String? startTime, // مثال: "09:00 AM"
+   String? endTime,   // مثال: "05:00 PM"
+   int? slotDuration, // بالدقائق، مثال: 30
+}) async {
+  emit(AdminLoadingState());
+  try {
+    final doctorId = await _adminRepository.createDoctor(
+      imageFile: imageFile,
+      name: name,
+      speciality: speciality,
+      availableDays: availableDays,
+      startTime: startTime,
+      endTime: endTime,
+      slotDuration: slotDuration,
+    );
+    emit(AdminSuccessState(doctorId: doctorId));
+    await getAllDoctors();
+  } catch (e) {
+    emit(AdminFailureState(errorMessage: e.toString()));
   }
+}
 
   Future<void> getAllDoctors() async {
     emit(AdminLoadingState());

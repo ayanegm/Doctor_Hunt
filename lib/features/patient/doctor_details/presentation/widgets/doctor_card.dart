@@ -1,5 +1,7 @@
+import 'package:doctor_hunt/core/router/app_routes.dart';
 import 'package:flutter/material.dart';
 import 'package:doctor_hunt/generated/assets.dart';
+import 'package:go_router/go_router.dart';
 
 class DoctorProfileCard extends StatelessWidget {
   const DoctorProfileCard({super.key});
@@ -118,7 +120,9 @@ class DoctorProfileCard extends StatelessWidget {
             width: double.infinity,
             height: 40 * scaleHeight,
             child: ElevatedButton(
-              onPressed: () {},
+              onPressed: () {
+                context.go(AppRoutes.doctorSelectTimePage);
+              },
               style: ElevatedButton.styleFrom(
                 backgroundColor: const Color(0xFF0EBE7F),
                 foregroundColor: Colors.white,
